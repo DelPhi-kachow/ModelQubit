@@ -91,12 +91,12 @@ OVERVIEW = True         # overview animation of all trials at once
 OVERWRITE = False       # re-render animations that already exist
 TRIALCYCLE = (3, 5)     # first/last trial shown in trialCycle.pdf
 N_BOOT = 400            # bootstrap resamples (by trial) for parameter errors
-# Paper figures are drawn at their printed size so fonts come out at ~8 pt.
+# Paper figures are drawn at their printed size so fonts come out at >= 8 pt (AIP minimum).
 # revtex reprint: column width 3.4 in; odeChecks is included at 0.8 \textwidth = 5.6 in.
 COL_W = 3.4
 ODE_W = 5.6
-FIG_RC = {'font.size': 8, 'axes.titlesize': 8, 'axes.labelsize': 8,
-          'legend.fontsize': 7, 'xtick.labelsize': 7, 'ytick.labelsize': 7,
+FIG_RC = {'font.family': 'DejaVu Sans', 'font.size': 8, 'axes.titlesize': 8, 'axes.labelsize': 8,
+          'legend.fontsize': 8, 'xtick.labelsize': 8, 'ytick.labelsize': 8,
           'axes.linewidth': 0.6, 'lines.linewidth': 1.0,
           'savefig.bbox': 'tight', 'savefig.pad_inches': 0.02}
 SEED = 0
@@ -448,12 +448,12 @@ def fig_trial_cycle(d, trials, path):
     sl = slice(a, b + 1)
     t, on = d['t'][sl], d['on'][sl]
     fig, ax = plt.subplots(2, 1, sharex=True, figsize=(COL_W, 2.9))
-    ax[0].plot(t, d['c'][sl] * on, label='c')
-    ax[0].plot(t, d['s'][sl] * on, label='s')
-    ax[0].plot(t, d['ph'][sl], label=r'$\phi$')
-    ax[1].plot(t, d['x'][sl], '--', label='x')
+    ax[0].plot(t, d['c'][sl] * on, '-', label='c')
+    ax[0].plot(t, d['s'][sl] * on, '--', label='s')
+    ax[0].plot(t, d['ph'][sl], '-.', label=r'$\phi$')
+    ax[1].plot(t, d['x'][sl], '-', label='x')
     ax[1].plot(t, d['y'][sl], '--', label='y')
-    ax[1].plot(t, d['th'][sl], '--', label=r'$\theta$')
+    ax[1].plot(t, d['th'][sl], '-.', label=r'$\theta$')
     for axx in ax:
         axx.fill_between(t, 0, 1, where=on, color='0.9', transform=axx.get_xaxis_transform(),
                          zorder=0, lw=0)
@@ -523,14 +523,14 @@ def fig_ode(TH, TG, T, probit, errDesign, path):
     mg = np.linspace(T['margin'].min(), T['margin'].max(), 400)
     ax.plot(mg, normcdf((mg - probit['mu']) / probit['sigma']), 'k-', lw=1)
     ax.axvline(0, color='0.5', lw=0.8, ls=':')
-    ins = ax.inset_axes([0.55, 0.12, 0.4, 0.45])
+    ins = ax.inset_axes([0.55, 0.22, 0.4, 0.42])
     zoom = np.abs(T['margin']) < 0.06
     ins.scatter(T['margin'][zoom], T['outcome'][zoom] + jit[zoom], c=col[zoom], s=4)
     mz = np.linspace(-0.06, 0.06, 200)
     ins.plot(mz, normcdf((mz - probit['mu']) / probit['sigma']), 'k-', lw=1)
     ins.axvline(0, color='0.5', lw=0.8, ls=':')
     ins.set_xlim(-0.06, 0.06)
-    ins.tick_params(labelsize=6)
+    ins.tick_params(labelsize=8)
     ax.set_xlabel(r'margin $m = \cos^2(D/2) - w$')
     ax.set_ylabel('outcome (1 = up)')
     ax.set_title(rf'(c) threshold' '\n'

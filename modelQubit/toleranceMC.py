@@ -160,7 +160,8 @@ def simulate(offOut, offIn, VS=VS_NOM, resTol=0.01, capTol=0.10, scaleTol=0.0025
 
 
 DESIGN = dict(a0=10 / 47, b=10 / 47, gphi=-1.0, R=np.sqrt(14 / 19), g=50.0)
-MEAS = dict(a0=0.2119, b=0.2096, gphi=-1.0022, R=0.8655, g=45.5, mu=-0.005)
+# Measured values: analysis_modelQubit_09-24-2026_220244/summary.txt
+MEAS = dict(a0=0.2116, b=0.2098, gphi=-1.0019, R=0.8655, g=45.7, mu=+0.009)
 
 if __name__ == '__main__':
     nom = simulate(0, 0, resTol=0, capTol=0, scaleTol=0)
