@@ -478,7 +478,8 @@ def fig_empirical(B, chi2, dof, pval, path):
     ax.errorbar(B['D'], B['p'], yerr=B['sig'], fmt='.', color='red', ecolor='k',
                 ms=7, capsize=2, elinewidth=0.8, label='empirical', zorder=3)
     ax.set_ylabel('Up probability')
-    ax.legend(loc='lower left')
+    ax.legend(loc='lower left', handlelength=1.3, handletextpad=0.5,
+              labelspacing=0.3, borderpad=0.3, borderaxespad=0.3)
     ax.set_title(rf'$\chi^2/\nu = {chi2:.1f}/{dof}$,  $p = {pval:.2f}$')
     pull = (B['p'] - B['P']) / B['sig']
     axr.axhspan(-1, 1, color='0.9', lw=0)
