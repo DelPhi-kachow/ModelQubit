@@ -98,10 +98,20 @@ reconfigures Timer1 for the PWM on pins 9 and 10. Serial output is at 115200
 baud. The run starts when the board powers up or resets, and stops after one
 suite.
 
+## Use of AI tools
+
+Parts of the code were written or edited with the AI tools Cursor and Claude
+(Anthropic), under the author's direction.
+
 ## License
 
 - **Code** (`.py` and `.ino` files): MIT License. See [LICENSE](LICENSE).
-- **Data, figures, and animations** (the `.log` file and everything in the
-  analysis folder): [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+- **Data** (the `.log` file, `trials.csv`, and `summary.txt`): dedicated to the
+  public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+- **Animations** (`.gif` files):
+  [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+- **Figures** (`.pdf` files): these also appear in the paper. They are included
+  for reference and are not covered by the licenses above. You can make your own
+  plots from the data with `mqAnalysis.py`.
 
-If you use this work, please cite the paper above.
+If you use any of this work, including the data, please cite the paper above.
