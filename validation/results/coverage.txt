@@ -1,0 +1,9 @@
+random    mu=0.00  n=200  mean chi2=  7.7 (10 dof)  p<0.05 in   1.0%  pull SD=0.88  mu_hat=+0.0000 (SD 0.0051)  sigma_hat=0.0085  68% CI covers mu in 64%
+random    mu=0.01  n=100  mean chi2= 13.2 (10 dof)  p<0.05 in  19.0%  pull SD=0.93  mu_hat=+0.0110 (SD 0.0053)  sigma_hat=0.0095  68% CI covers mu in 56%
+random    mu=0.02  n=100  mean chi2= 25.4 (10 dof)  p<0.05 in  74.0%  pull SD=0.94  mu_hat=+0.0190 (SD 0.0041)  sigma_hat=0.0082  68% CI covers mu in 62%
+random    mu=0.03  n=100  mean chi2= 46.6 (10 dof)  p<0.05 in  99.0%  pull SD=0.93  mu_hat=+0.0310 (SD 0.0049)  sigma_hat=0.0094  68% CI covers mu in 64%
+midpoint  mu=0.00  n=200  mean chi2=  4.8 (10 dof)  p<0.05 in   0.0%  pull SD=0.69  mu_hat=+0.0015 (SD 0.0031)  sigma_hat=0.0046  68% CI covers mu in 64%
+midpoint  mu=0.01  n=100  mean chi2= 10.2 (10 dof)  p<0.05 in   4.0%  pull SD=0.77  mu_hat=+0.0110 (SD 0.0036)  sigma_hat=0.0046  68% CI covers mu in 50%
+midpoint  mu=0.02  n=100  mean chi2= 31.9 (10 dof)  p<0.05 in  94.0%  pull SD=0.84  mu_hat=+0.0200 (SD 0.0029)  sigma_hat=0.0046  68% CI covers mu in 59%
+midpoint  mu=0.03  n=100  mean chi2= 57.3 (10 dof)  p<0.05 in 100.0%  pull SD=0.86  mu_hat=+0.0315 (SD 0.0036)  sigma_hat=0.0038  68% CI covers mu in 54%
+midpoint  mu=0.05  n=100  mean chi2=150.7 (10 dof)  p<0.05 in 100.0%  pull SD=1.37  mu_hat=+0.0500 (SD 0.0036)  sigma_hat=0.0046  68% CI covers mu in 56%
