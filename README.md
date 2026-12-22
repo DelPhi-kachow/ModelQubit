@@ -4,7 +4,7 @@ Firmware, data, and analysis code for an analog electronic circuit that models
 the projective measurement of a single qubit. They accompany the paper:
 
 > B. Krawciw and J. P. Crutchfield, "Analog Explorations of Quantum State
-> Measurement," [arXiv:2611.26889](https://arxiv.org/abs/2611.26889) (2026).
+> Collapse," [arXiv:2611.26889](https://arxiv.org/abs/2611.26889) (2026).
 
 The circuit integrates a deterministic set of ODEs whose state (x, y) collapses
 onto one of two opposite poles, ±(c, s), of a measurement axis. A hidden
@@ -23,6 +23,7 @@ the model and gives the circuit diagrams.
 | `modelQubit/snapshotFig.py` | Three-panel snapshot figure of one trial |
 | `modelQubit/analysis_modelQubit_09-24-2026_220244/` | Output of `mqAnalysis.py` for this log |
 | `circuitDebug/circuitDebug.ino` | Interactive serial console for testing the circuit by hand |
+| `validation/` | Tests of the analysis on simulated logs with known faults (see its README) |
 
 ## Running the analysis
 
