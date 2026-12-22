@@ -1,0 +1,46 @@
+Log: wrongODE.log  (fw v6, 12020 samples, 300 trials, median dt = 54 ms)
+
+=== GOAL 1: does the circuit implement the ODE model? ===
+1a theta transfer  theta = a0 + b u + g phi   (fit +/- bootstrap, design, deviation)
+     a0 = +0.2124 +/- 0.0001   design +0.2128   -0.2%
+     b  = +0.2133 +/- 0.0001   design +0.2128   +0.3%
+     g  = -0.9999 +/- 0.0005   design -1.0000   -0.0%
+     R^2 = 0.9998, rms residual = 0.0018 (/5 V)
+1b radius  R_obs = 0.8614 (IQR 0.858-0.883)   design sqrt(14/19) = 0.8584   +0.3%
+1c dynamics  r dpsi/dt = g theta (n.t) + F0.t
+     g = 22.1 +/- 1.7 /s   design 50 /s   -55.8%   (R^2 force-on = 0.357)
+     drift F0 = (-0.0231 +/- 0.0253, +0.0507 +/- 0.0170) /s
+     forward prediction of final angle: median |err| = 0.5 deg (design g, no drift), 0.5 deg (fitted g, F0)
+1d sign rule  pole = sign(theta0)*(c,s): 259/300 = 86.3%
+     exceptions (trial: theta0): 3: -0.002, 4: -0.010, 5: -0.021, 6: -0.044, 7: -0.080, 8: -0.129, 9: -0.177, 39: +0.091, 47: -0.006, 48: -0.050, 49: -0.103, 57: -0.019, 58: -0.064, 79: +0.104, 99: -0.031, 109: +0.138, 116: -0.022, 117: -0.059, 118: -0.098, 119: -0.153, 129: +0.077, 138: -0.003, 139: -0.052, 147: -0.033, 148: -0.072, 149: -0.125, 158: -0.015, 186: -0.011, 187: -0.044, 188: -0.086, 189: -0.140, 225: -0.011, 226: -0.032, 227: -0.069, 228: -0.110, 239: -0.005, 249: +0.055, 268: -0.037, 289: +0.112, 298: -0.025, 299: -0.077
+1e end to end  outcome == ideal model(D, phi): 244/300 = 81.3%   (0 ambiguous)
+     threshold bias mu = -0.160 (68% CI -0.160 to -0.160),  jitter sigma_m = 0.263 (68% CI 0.229-0.289)   [probability units]
+     mismatches (trial: margin m): 2: -0.016, 3: -0.053, 4: -0.103, 5: -0.164, 6: -0.236, 7: -0.315, 8: -0.399, 9: -0.486, 39: +0.250, 46: -0.032, 47: -0.111, 48: -0.195, 49: -0.282, 56: -0.069, 57: -0.148, 58: -0.232, 79: +0.282, 99: -0.083, 109: +0.384, 114: -0.033, 115: -0.095, 116: -0.166, 117: -0.245, 118: -0.329, 119: -0.416, 129: +0.218, 138: -0.061, 139: -0.148, 145: -0.030, 146: -0.102, 147: -0.181, 148: -0.265, 149: -0.352, 157: -0.014, 158: -0.098, 184: -0.001, 185: -0.062, 186: -0.134, 187: -0.213, 188: -0.297, 189: -0.384, 208: -0.029, 223: -0.015, 224: -0.065, 225: -0.127, 226: -0.198, 227: -0.277, 228: -0.361, 239: -0.019, 249: +0.148, 267: -0.078, 268: -0.163, 289: +0.314, 297: -0.046, 298: -0.131, 299: -0.217
+
+=== GOAL 2: do the empirical probabilities obey the Born rule? ===
+phi grid: 30 distinct values, spacing h = 0.032 in w -> hidden-variable resolution <= 1/(2 N_phi) = 0.017
+ bin  D(deg)   n  amb   p_hat   Born   ideal  gridBias  sig_HV  sig_dev sig_amb  sigma   pull
+   0     0.0   30    0   1.000  1.000  1.000  -0.002   0.001   0.035   0.000   0.035  +0.00
+   1    10.0   30    0   1.000  0.992  1.000  -0.002   0.001   0.036   0.000   0.036  +0.21
+   2    20.0   30    0   1.000  0.970  0.967  -0.003   0.001   0.038   0.000   0.038  +0.79
+   3    30.0   30    0   1.000  0.933  0.933  +0.001   0.001   0.041   0.000   0.041  +1.62
+   4    40.0   30    0   1.000  0.883  0.867  -0.000   0.001   0.046   0.000   0.046  +2.54
+   5    50.0   30    0   1.000  0.821  0.833  -0.003   0.001   0.051   0.000   0.051  +3.48
+   6    60.0   30    0   1.000  0.750  0.767  +0.001   0.001   0.057   0.000   0.057  +4.42
+   7    70.0   30    0   1.000  0.671  0.667  -0.002   0.002   0.061   0.000   0.061  +5.36
+   8    80.0   30    0   1.000  0.587  0.600  +0.000   0.002   0.065   0.000   0.065  +6.36
+   9    90.0   30    0   0.600  0.500  0.500  +0.000   0.002   0.067   0.000   0.067  +1.48
+chi^2 = 112.78 for 10 dof (chi^2/nu = 11.28), p = 0.000
+RMS(p_hat - Born) = 0.201;  RMS(ideal model on this grid - Born) = 0.010
+ideal    = what a perfect circuit gives with exactly these phi values
+gridBias = expected p_hat - Born for a perfect circuit under this phi grid (nonzero for an endpoint-inclusive grid; zero for a midpoint grid)
+
+=== SUMMARY ===  (WARN: outside the typical-offset band; FAIL: outside the max band)
+  [PASS] 1a theta a0                 -0.2%   typ [-3.6%, +3.6%], max [-4.8%, +4.9%]
+  [PASS] 1a theta b                  +0.3%   typ [-1.8%, +1.8%], max [-1.8%, +1.8%]
+  [PASS] 1a theta gphi               -0.0%   typ [-2.1%, +2.1%], max [-2.1%, +2.2%]
+  [PASS] 1b equilibrium radius       +0.3%   typ [-1.0%, +1.0%], max [-2.4%, +2.4%]
+  [FAIL] 1c measurement gain g      -55.8%   typ [-9.2%, +11.0%], max [-9.2%, +11.1%]
+  [FAIL] 1e threshold bias mu       -0.160   typ [-0.011, +0.013], max [-0.024, +0.030]
+  [FAIL] 2  Born rule chi^2       p = 0.000   need p >= 0.05
+  [info] 1d sign rule 86.3%, 1e ideal-model agreement 81.3% (outcome-level agreement is tested by the chi^2)
